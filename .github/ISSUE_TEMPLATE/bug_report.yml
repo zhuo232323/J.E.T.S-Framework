@@ -1,0 +1,55 @@
+name: 缺陷报告
+description: 报告一个可复现的缺陷（请勿附带个人配置、密钥或隐私数据）
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先阅读 [NOTICE.md](../../NOTICE.md) 与 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+        请**不要**粘贴个人配置、本机路径、令牌/密钥、订阅地址或任何来自第三方站点的内容。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 例如 1.0.0（可查看界面右下角或终端启动信息）
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: 操作系统、Python 版本、是否安装 Pillow / pywebview
+      placeholder: "Windows 11 / Python 3.11 / Pillow 10 / pywebview 5"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象
+      description: 实际发生了什么？期望是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请使用示例或合成数据描述，不要贴真实本地路径与个人文件
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志（可选）
+      description: 请先删除其中的本机路径、用户名、令牌等隐私信息
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读 NOTICE.md，并确认内容不含个人隐私/凭据或第三方站点内容
+          required: true

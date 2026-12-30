@@ -1,0 +1,29 @@
+name: 使用问题
+description: 询问使用方法、配置或开发问题
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读 [README.md](../../README.md)、[ARCHITECTURE.md](../../ARCHITECTURE.md)、[PLUGINS.md](../../PLUGINS.md)
+        与 [NOTICE.md](../../NOTICE.md)。请勿在提问中粘贴个人配置、本机路径、密钥或第三方站点内容。
+  - type: textarea
+    id: question
+    attributes:
+      label: 你的问题
+      description: 请描述你已尝试的方法与结果
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本与环境
+      placeholder: "1.0.0 / Windows 11 / Python 3.11"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读 NOTICE.md，并确认提问不涉及第三方站点抓取、绕过访问控制或侵权内容
+          required: true

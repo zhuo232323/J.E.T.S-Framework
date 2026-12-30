@@ -1,0 +1,4 @@
+# 可选依赖；不安装也能运行（缩略图退回原图、无桌面窗口时用系统浏览器）。
+# 安装：pip install -r requirements.txt
+Pillow>=10.0.0
+pywebview>=5.0

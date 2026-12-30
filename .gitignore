@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# 运行状态与用户数据（绝不提交）
+.jets/
+.jets-treefix/
+library/
+downloads/
+logs/
+memory/
+videos/
+*.log
+prefs.json
+option.yml
+KEY.txt
+key.txt
+.env
+cookies.txt
+auth.json
+video_index.json
+subscription.yaml
+subscription.yml
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

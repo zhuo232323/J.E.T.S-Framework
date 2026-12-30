@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J.E.T.S Framework</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">J</span>
+      <div>
+        <div class="title">J.E.T.S Framework <span id="versionTag" class="ver">v1.0.0</span></div>
+        <div class="sub">本地媒体库 HUD 框架 · 仅本机运行 · 学习 / 参考用途</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="libraryPath" class="path" title="当前本地库目录">—</span>
+      <button id="btnGlobalRefresh" class="btn ghost" type="button">全部刷新</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="主导航">
+    <button class="tab active" data-tab="library" id="tabBtn-library" type="button">本地库</button>
+    <button class="tab" data-tab="tree" id="tabBtn-tree" type="button">文件树</button>
+    <button class="tab" data-tab="plugin" id="tabBtn-plugin" type="button">插件搜索</button>
+    <button class="tab" data-tab="settings" id="tabBtn-settings" type="button">设置</button>
+    <button class="tab" data-tab="logs" id="tabBtn-logs" type="button">日志</button>
+  </nav>
+
+  <main id="tab-content">
+    <!-- 本地库 -->
+    <section class="panel active" id="panel-library" data-panel="library">
+      <div class="toolbar">
+        <label class="field inline">图片显示
+          <select id="libraryImage">
+            <option value="large">大图</option>
+            <option value="thumb">缩略图</option>
+            <option value="none">不显示</option>
+          </select>
+        </label>
+        <button id="libraryRefresh" class="btn" type="button">刷新库</button>
+        <span id="libraryMeta" class="meta">—</span>
+      </div>
+      <p class="hint">只读取本地库目录里的本子 / 文件夹；点击卡片查看其中的图片与视频。图片显示方式可随时切换，只影响界面。</p>
+      <div id="libraryGrid" class="grid"></div>
+      <div id="libraryEmpty" class="empty" hidden>本地库目录为空或不存在。请到「设置」填写本地库目录，或把文件放进项目目录下的 <code>library/</code>。</div>
+    </section>
+
+    <!-- 文件树 -->
+    <section class="panel" id="panel-tree" data-panel="tree">
+      <div class="card">
+        <div class="card-head"><h2>文件树整理</h2><span id="treeMeta" class="meta">—</span></div>
+        <p class="hint">扫描内容完全相同的重复文件（SHA-256）与空目录；整理时把重复文件移入 <code>.jets-treefix/</code> 备份，并生成 <code>manifest.json</code> 与 <code>restore.py</code>，可随时回滚。</p>
+        <div class="toolbar">
+          <button id="btnTreeScan" class="btn" type="button">扫描</button>
+          <button id="btnTreeFix" class="btn primary" type="button" disabled>整理（去重 + 清理空目录）</button>
+          <span id="treeSummary" class="meta">—</span>
+        </div>
+        <div id="treeScanList" class="list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>备份与回滚</h2>
+          <div class="card-actions">
+            <span id="treeBackupMeta" class="meta">—</span>
+            <button id="btnTreeBackupsRefresh" class="btn ghost" type="button">刷新备份</button>
+          </div>
+        </div>
+        <p class="hint">回滚会按备份记录倒序恢复文件并删除该备份；没有 <code>manifest.json</code> 的旧目录只能删除，不能自动回滚。</p>
+        <div id="treeBackups" class="backups"></div>
+      </div>
+    </section>
+
+    <!-- 插件搜索 -->
+    <section class="panel" id="panel-plugin" data-panel="plugin">
+      <div class="card">
+        <div class="card-head"><h2>插件搜索</h2><span id="pluginMeta" class="meta">—</span></div>
+        <p class="hint">插件放在项目目录的 <code>plugins/</code> 下，纯本地运行；示例插件按文件名搜索本地库。插件约定与安全提示见 <code>PLUGINS.md</code>。</p>
+        <div class="toolbar">
+          <select id="pluginSelect" aria-label="选择插件"></select>
+          <input id="pluginQuery" type="search" placeholder="输入关键词…" autocomplete="off">
+          <button id="btnPluginSearch" class="btn primary" type="button">搜索</button>
+        </div>
+        <div id="pluginResults" class="list"></div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="panel" id="panel-settings" data-panel="settings">
+      <div class="card">
+        <div class="card-head"><h2>偏好设置</h2><span id="settingsMeta" class="meta">—</span></div>
+        <div class="form-row">
+          <label for="setLibraryDir">本地库目录</label>
+          <input id="setLibraryDir" type="text" placeholder="library 或绝对路径" autocomplete="off">
+          <div class="hint">相对路径相对项目根目录；目录必须已存在。也可以直接编辑 <code>.jets/prefs.json</code>。</div>
+        </div>
+        <div class="form-row">
+          <label for="setLibraryImage">本地库图片显示</label>
+          <select id="setLibraryImage">
+            <option value="large">大图（卡片）</option>
+            <option value="thumb">缩略图（行内小图）</option>
+            <option value="none">不显示（纯列表）</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="setTreeAuto">启动后自动整理文件树</label>
+          <label class="check"><input id="setTreeAuto" type="checkbox"> 扫描到重复文件或空目录时自动整理（会先备份）</label>
+          <div class="hint">关闭后只保留手动整理；手动整理随时可用。</div>
+        </div>
+        <div class="form-row">
+          <label for="setLogLevel">日志级别</label>
+          <select id="setLogLevel">
+            <option value="DEBUG">DEBUG</option>
+            <option value="INFO">INFO</option>
+            <option value="WARNING">WARNING</option>
+            <option value="ERROR">ERROR</option>
+          </select>
+        </div>
+        <div class="toolbar">
+          <button id="btnSaveSettings" class="btn primary" type="button">保存设置</button>
+          <span id="settingsMsg" class="meta"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>关于</h2></div>
+        <p class="hint">本程序只包含通用框架能力：本地库浏览、文件树整理与回滚、插件式搜索、配置与日志；不包含任何站点适配、内容资源、订阅 / 代理或绕过技术措施的功能。</p>
+        <p class="hint">本程序仅供个人学习与本地文件管理参考，不用于传播内容。使用前请阅读仓库中的 <code>NOTICE.md</code> 与 <code>README.md</code>。</p>
+      </div>
+    </section>
+
+    <!-- 日志 -->
+    <section class="panel" id="panel-logs" data-panel="logs">
+      <div class="toolbar">
+        <button id="btnLogsRefresh" class="btn" type="button">刷新日志</button>
+        <span id="logMeta" class="meta">—</span>
+      </div>
+      <div id="logList" class="logs"></div>
+    </section>
+  </main>
+
+  <!-- 本子详情 -->
+  <div id="albumModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+      <div class="modal-head">
+        <h2 id="albumTitle">—</h2>
+        <button id="albumClose" class="btn ghost" type="button">关闭</button>
+      </div>
+      <div id="albumMeta" class="meta"></div>
+      <div id="albumGrid" class="grid album-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/web/app.js"></script>
+</body>
+</html>
