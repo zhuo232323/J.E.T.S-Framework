@@ -93,7 +93,7 @@ class CoreTests(unittest.TestCase):
 
     def test_settings_and_save_prefs(self):
         data = self.app.settings()
-        self.assertEqual(data["library_dir"], str(self.lib))
+        self.assertEqual(data["library_dir"], str(self.lib.resolve()))
         self.assertEqual(data["library_image"], "large")
         self.assertIs(data["tree_auto"], True)
         saved = self.app.save_prefs({"library_image": "none", "tree_auto": False, "log_level": "WARNING"})
@@ -142,7 +142,7 @@ class CoreTests(unittest.TestCase):
         self.assertTrue(items["hello"]["ok"])
         result = self.app.plugin_search("hello", "abc")
         self.assertEqual(result["count"], 1)
-        self.assertEqual(result["results"][0]["subtitle"], str(self.lib))
+        self.assertEqual(result["results"][0]["subtitle"], str(self.lib.resolve()))
         with self.assertRaises(PluginError):
             self.app.plugin_search("hello", "")
         with self.assertRaises(PluginError):
